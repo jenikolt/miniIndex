@@ -1,0 +1,2 @@
+# miniIndex
+index link minigames
