@@ -19,7 +19,7 @@
     body {
       min-height: 100vh;
       margin: 0;
-      padding: 64px 24px;
+      padding: clamp(32px, 6vw, 64px) clamp(12px, 4vw, 24px);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--text);
       background:
@@ -60,19 +60,19 @@
 
     .links {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 47%), 1fr));
+      gap: clamp(10px, 2vw, 16px);
       list-style: none;
       padding: 0;
       margin: 0;
     }
 
     .links a {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto;
       align-items: center;
-      justify-content: space-between;
-      min-height: 72px;
-      padding: 18px 20px;
+      height: 100%;
+      overflow: hidden;
       border: 1px solid rgba(125, 211, 252, 0.12);
       border-radius: 16px;
       color: var(--text);
@@ -81,10 +81,18 @@
       transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
     }
 
+    .links img {
+      grid-column: 1 / -1;
+      width: 100%;
+      aspect-ratio: 2 / 1;
+      object-fit: cover;
+    }
+
     .links a::after {
       content: "↗";
       color: var(--accent);
-      font-size: 1.1rem;
+      font-size: 1.1em;
+      margin-right: 0.9em;
     }
 
     .links a:hover,
@@ -96,8 +104,15 @@
     }
 
     .name {
+      padding: 0.8em 0.25em 0.8em 0.9em;
       font-weight: 700;
       letter-spacing: 0.01em;
+    }
+
+    @media (max-width: 440px) {
+      .links {
+        font-size: clamp(0.8125rem, 3.6vw, 0.9375rem);
+      }
     }
   </style>
   <script src="background.js" defer></script>
@@ -109,23 +124,23 @@
     <p class="subtitle">Коллекция небольших веб-проектов</p>
     <nav aria-label="Проекты">
       <ul class="links">
-        <li><a href="https://jenikolt.github.io/miniMagicDefence/" target="_blank" rel="noopener"><span class="name">Magic Defence</span></a></li>
-        <li><a href="https://jenikolt.github.io/miniPhotoLab/" target="_blank" rel="noopener"><span class="name">Photo Lab</span></a></li>
-        <li><a href="https://jenikolt.github.io/miniOfficeCook/" target="_blank" rel="noopener"><span class="name">Office Cook</span></a></li>
-        <li><a href="https://jenikolt.github.io/miniHanabiMaker/" target="_blank" rel="noopener"><span class="name">Hanabi Maker</span></a></li>
-        <li><a href="https://jenikolt.github.io/miniNoirDoc/" target="_blank" rel="noopener"><span class="name">Noir Doc</span></a></li>
-        <li><a href="https://jenikolt.github.io/miniPolarStation/" target="_blank" rel="noopener"><span class="name">Polar Station</span></a></li>
-        <li><a href="https://jenikolt.github.io/miniJGarden/" target="_blank" rel="noopener"><span class="name">J Garden</span></a></li>
-        <li><a href="https://jenikolt.github.io/miniChocoHR/" target="_blank" rel="noopener"><span class="name">Choco HR</span></a></li>
-        <li><a href="https://jenikolt.github.io/miniCensurator/" target="_blank" rel="noopener"><span class="name">Censurator</span></a></li>
-        <li><a href="https://jenikolt.github.io/miniLaserFactory/" target="_blank" rel="noopener"><span class="name">Laser Factory</span></a></li>
-        <li><a href="https://jenikolt.github.io/miniForestCamp/" target="_blank" rel="noopener"><span class="name">Forest Camp</span></a></li>
-        <li><a href="https://jenikolt.github.io/miniPottering/" target="_blank" rel="noopener"><span class="name">Pottering</span></a></li>
-        <li><a href="https://jenikolt.github.io/miniPlant/" target="_blank" rel="noopener"><span class="name">Plant</span></a></li>
-        <li><a href="https://jenikolt.github.io/miniNewYear/" target="_blank" rel="noopener"><span class="name">New Year</span></a></li>
-        <li><a href="https://jenikolt.github.io/miniHome/" target="_blank" rel="noopener"><span class="name">Home</span></a></li>
-        <li><a href="https://jenikolt.github.io/miniGhost_imp/" target="_blank" rel="noopener"><span class="name">Ghost Imp</span></a></li>
-        <li><a href="https://jenikolt.github.io/minipaint/" target="_blank" rel="noopener"><span class="name">Paint</span></a></li>
+        <li><a href="https://jenikolt.github.io/miniMagicDefence/" target="_blank" rel="noopener"><img src="thumbs/miniMagicDefence.webp" alt=""><span class="name">Magic Defence</span></a></li>
+        <li><a href="https://jenikolt.github.io/miniPhotoLab/" target="_blank" rel="noopener"><img src="thumbs/miniPhotoLab.webp" alt=""><span class="name">Photo Lab</span></a></li>
+        <li><a href="https://jenikolt.github.io/miniOfficeCook/" target="_blank" rel="noopener"><img src="thumbs/miniOfficeCook.webp" alt=""><span class="name">Office Cook</span></a></li>
+        <li><a href="https://jenikolt.github.io/miniHanabiMaker/" target="_blank" rel="noopener"><img src="thumbs/miniHanabiMaker.webp" alt=""><span class="name">Hanabi Maker</span></a></li>
+        <li><a href="https://jenikolt.github.io/miniNoirDoc/" target="_blank" rel="noopener"><img src="thumbs/miniNoirDoc.webp" alt=""><span class="name">Noir Doc</span></a></li>
+        <li><a href="https://jenikolt.github.io/miniPolarStation/" target="_blank" rel="noopener"><img src="thumbs/miniPolarStation.webp" alt=""><span class="name">Polar Station</span></a></li>
+        <li><a href="https://jenikolt.github.io/miniJGarden/" target="_blank" rel="noopener"><img src="thumbs/miniJGarden.webp" alt=""><span class="name">J Garden</span></a></li>
+        <li><a href="https://jenikolt.github.io/miniChocoHR/" target="_blank" rel="noopener"><img src="thumbs/miniChocoHR.webp" alt=""><span class="name">Choco HR</span></a></li>
+        <li><a href="https://jenikolt.github.io/miniCensurator/" target="_blank" rel="noopener"><img src="thumbs/miniCensurator.webp" alt=""><span class="name">Censurator</span></a></li>
+        <li><a href="https://jenikolt.github.io/miniLaserFactory/" target="_blank" rel="noopener"><img src="thumbs/miniLaserFactory.webp" alt=""><span class="name">Laser Factory</span></a></li>
+        <li><a href="https://jenikolt.github.io/miniForestCamp/" target="_blank" rel="noopener"><img src="thumbs/miniForestCamp.webp" alt=""><span class="name">Forest Camp</span></a></li>
+        <li><a href="https://jenikolt.github.io/miniPottering/" target="_blank" rel="noopener"><img src="thumbs/miniPottering.webp" alt=""><span class="name">Pottering</span></a></li>
+        <li><a href="https://jenikolt.github.io/miniPlant/" target="_blank" rel="noopener"><img src="thumbs/miniPlant.webp" alt=""><span class="name">Plant</span></a></li>
+        <li><a href="https://jenikolt.github.io/miniNewYear/" target="_blank" rel="noopener"><img src="thumbs/miniNewYear.webp" alt=""><span class="name">New Year</span></a></li>
+        <li><a href="https://jenikolt.github.io/miniHome/" target="_blank" rel="noopener"><img src="thumbs/miniHome.webp" alt=""><span class="name">Home</span></a></li>
+        <li><a href="https://jenikolt.github.io/miniGhost_imp/" target="_blank" rel="noopener"><img src="thumbs/miniGhost_imp.webp" alt=""><span class="name">Ghost Imp</span></a></li>
+        <li><a href="https://jenikolt.github.io/minipaint/" target="_blank" rel="noopener"><img src="thumbs/minipaint.webp" alt=""><span class="name">Paint</span></a></li>
       </ul>
     </nav>
   </main>

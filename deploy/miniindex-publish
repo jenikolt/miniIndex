@@ -11,16 +11,27 @@ version=$(git rev-parse --verify 'FETCH_HEAD^{commit}')
 previous=$(readlink miniWorlds || true)
 [ "$previous" != "$version" ] || exit 0
 
-mkdir -p "$version"
+mkdir -p "$version/thumbs"
 for file in index.html background.js; do
     git cat-file blob "$version:$file" > "$version/$file"
     test -s "$version/$file"
 done
 
+# Берём только те обложки, на которые ссылается каталог.
+grep -oE 'src="thumbs/[A-Za-z0-9_-]+\.webp"' "$version/index.html" > "$version/images"
+while IFS= read -r src; do
+    file=${src#src=\"}
+    file=${file%\"}
+    git cat-file blob "$version:$file" > "$version/$file"
+    test -s "$version/$file"
+done < "$version/images"
+rm "$version/images"
+
 ln -sfn "$version" next
 mv -Tf next miniWorlds
 echo "Опубликована версия $version"
 if [ -n "$previous" ]; then
-    rm -f -- "$previous/index.html" "$previous/background.js"
+    rm -f -- "$previous/index.html" "$previous/background.js" "$previous"/thumbs/*.webp
+    if [ -d "$previous/thumbs" ]; then rmdir -- "$previous/thumbs"; fi
     rmdir -- "$previous"
 fi

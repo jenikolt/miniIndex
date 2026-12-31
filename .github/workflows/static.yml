@@ -25,6 +25,7 @@ jobs:
         run: |
           test -s index.html
           test -s background.js
+          for image in thumbs/*.webp; do test -s "$image"; done
           git push origin HEAD:refs/heads/vps
 
   deploy:
@@ -42,7 +43,7 @@ jobs:
       - name: Подготовить только файлы сайта
         run: |
           mkdir site
-          cp index.html background.js site/
+          cp -r index.html background.js thumbs site/
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
