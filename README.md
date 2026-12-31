@@ -11,8 +11,8 @@
 
 ## Публикация
 
-После push в `main` GitHub Actions публикует `index.html`, `background.js` и `thumbs/` на Pages и параллельно обновляет ветку `vps`. Вручную пушить в `vps` не нужно. Чтобы повторить публикацию, запустите «Публикация miniIndex» из `main` в Actions.
+После push в `main` GitHub Actions публикует `index.html`, `background.js`, `favicon.ico` и `thumbs/` на Pages и параллельно обновляет ветку `vps`. Вручную пушить в `vps` не нужно. Чтобы повторить публикацию, запустите «Публикация miniIndex» из `main` в Actions.
 
-На VPS таймер `miniindex.timer` раз в минуту проверяет ветку `vps` по HTTPS. Служба `miniindex.service` переключает каталог Nginx только после получения страницы, фона и обложек. При сбое остаётся предыдущая версия. Ключи сервера в GitHub не нужны.
+На VPS таймер `miniindex.timer` раз в минуту проверяет ветку `vps` по HTTPS. Служба `miniindex.service` переключает каталог Nginx только после получения страницы, значка, фона и обложек. При сбое остаётся предыдущая версия. Ключи сервера в GitHub не нужны.
 
 Для диагностики на VPS: `journalctl -u miniindex.service -n 20`. Чтобы забрать опубликованную версию сразу: `systemctl start miniindex.service`. Изменения конфигурации из `deploy/` на сервер автоматически не устанавливаются.

@@ -3,6 +3,10 @@ server {
     listen [::]:80 default_server;
     server_name _;
 
+    location = /favicon.ico {
+        root /var/lib/miniindex/miniWorlds;
+    }
+
     location = /miniWorlds {
         return 308 /miniWorlds/;
     }

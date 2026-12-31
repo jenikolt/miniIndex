@@ -12,7 +12,7 @@ previous=$(readlink miniWorlds || true)
 [ "$previous" != "$version" ] || exit 0
 
 mkdir -p "$version/thumbs"
-for file in index.html background.js; do
+for file in index.html background.js favicon.ico; do
     git cat-file blob "$version:$file" > "$version/$file"
     test -s "$version/$file"
 done
@@ -31,7 +31,7 @@ ln -sfn "$version" next
 mv -Tf next miniWorlds
 echo "Опубликована версия $version"
 if [ -n "$previous" ]; then
-    rm -f -- "$previous/index.html" "$previous/background.js" "$previous"/thumbs/*.webp
+    rm -f -- "$previous/index.html" "$previous/background.js" "$previous/favicon.ico" "$previous"/thumbs/*.webp
     if [ -d "$previous/thumbs" ]; then rmdir -- "$previous/thumbs"; fi
     rmdir -- "$previous"
 fi
