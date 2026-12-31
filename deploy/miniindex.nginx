@@ -1,0 +1,20 @@
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+
+    location = /miniWorlds {
+        return 308 /miniWorlds/;
+    }
+
+    location /miniWorlds/ {
+        root /var/lib/miniindex;
+        index index.html;
+        add_header Cache-Control "no-cache";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location / {
+        return 404;
+    }
+}

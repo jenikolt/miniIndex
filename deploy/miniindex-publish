@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+# Не выполняем код из репозитория и не публикуем служебные файлы.
+export GIT_DIR=source.git
+if [ ! -d "$GIT_DIR" ]; then
+    git init --quiet --bare
+fi
+git fetch --quiet --depth=1 --no-tags https://github.com/jenikolt/miniIndex.git refs/heads/vps
+version=$(git rev-parse --verify 'FETCH_HEAD^{commit}')
+previous=$(readlink miniWorlds || true)
+[ "$previous" != "$version" ] || exit 0
+
+mkdir -p "$version"
+for file in index.html background.js; do
+    git cat-file blob "$version:$file" > "$version/$file"
+    test -s "$version/$file"
+done
+
+ln -sfn "$version" next
+mv -Tf next miniWorlds
+echo "Опубликована версия $version"
+if [ -n "$previous" ]; then
+    rm -f -- "$previous/index.html" "$previous/background.js"
+    rmdir -- "$previous"
+fi

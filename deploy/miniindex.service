@@ -1,0 +1,18 @@
+[Unit]
+Description=Обновление каталога miniWorlds
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=miniindex
+Group=miniindex
+StateDirectory=miniindex
+WorkingDirectory=/var/lib/miniindex
+ExecStart=/usr/local/bin/miniindex-publish
+TimeoutStartSec=45
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
