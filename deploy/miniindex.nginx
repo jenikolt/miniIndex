@@ -22,3 +22,36 @@ server {
         return 404;
     }
 }
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name pocketoria.art www.pocketoria.art;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/letsencrypt;
+    }
+
+    location / {
+        return 308 https://pocketoria.art$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name pocketoria.art www.pocketoria.art;
+
+    ssl_certificate /etc/letsencrypt/live/pocketoria.art/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/pocketoria.art/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    if ($host != pocketoria.art) {
+        return 308 https://pocketoria.art$request_uri;
+    }
+
+    root /var/lib/miniindex/miniWorlds;
+    index index.html;
+    add_header Cache-Control "no-cache";
+    add_header X-Content-Type-Options nosniff;
+}
