@@ -18,6 +18,9 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Для fast-forward Git должен видеть предыдущую вершину vps.
+          fetch-depth: 0
       - name: Обновить ветку, которую забирает VPS
         run: |
           test -s index.html
